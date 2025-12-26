@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenLife Wellness Center</title>
+
+  <!-- Bootstrap Icons for brand icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --primary: #2e8b57;
+      --primary-2: #3cb371;
+      --bg: #f4f9f4;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, Helvetica, sans-serif; background: var(--bg); margin: 0; }
+
+    header { background: var(--primary); color: #fff; padding: 1rem; text-align: center; }
+    nav { background: var(--primary-2); padding: 0.5rem; text-align: center; position: sticky; top: 0; z-index: 50; }
+    nav button { margin: 0.3rem; padding: 0.5rem 1rem; border: none; background: #fff; color: var(--primary); cursor: pointer; border-radius: 5px; }
+
+    section { padding: 1.5rem; display: none; }
+    .active { display: block; }
+    .card { background: var(--card); padding: 1rem; margin: 1rem 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    input, select, textarea { width: 100%; padding: 0.6rem; margin: 0.5rem 0; }
+    button.submit { background: var(--primary); color: #fff; width: 100%; padding: 0.7rem; border: none; border-radius: 6px; cursor: pointer; }
+    
+
+    /* Background slideshow fade animation */
+    @keyframes fade1 { 0%, 33% {opacity:1;} 34%, 100% {opacity:0;} }
+    @keyframes fade2 { 0%, 33% {opacity:0;} 34%, 66% {opacity:1;} 67%, 100% {opacity:0;} }
+    @keyframes fade3 { 0%, 66% {opacity:0;} 67%, 100% {opacity:1;} }
+    @media print {.no-print { display: none;} }
+
+    /* Footer */
+    footer#contactBar {
+      background: #f8fafc;
+      color: #1e293b;
+      padding: 20px;
+      font-size: 14px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .location-block { text-align: center; margin-bottom: 15px; }
+    .location-text h3 { margin: 10px 0 5px; font-size: 16px; font-weight: 600; }
+    .location-text p { margin: 3px 0; }
+
+    .social-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      text-decoration: none;
+      color: #1e293b;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1;
+    }
+    .pill:hover { background: #e2e8f0; }
+
+    /* Brand icons */
+    .brand-icon { font-size: 22px; display: inline-block; vertical-align: middle; }
+    .instagram-gradient {
+      background: radial-gradient(circle at 30% 107%,
+        #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent; /* better Safari support */
+    }
+    .facebook-brand { color: #1877F2; }
+    .youtube-brand { color: #FF0000; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 GreenLife Wellness Center</h1>
+  <p>Holistic Health & Lifestyle Solutions</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('login')">Login</button>
+  <button onclick="showPage('register')">Register</button>
+  <button onclick="showPage('services')">Services</button>
+  <button onclick="showPage('queries')">Queries</button>
+  <button id="dashboardBtn" onclick="showPage('admin')" style="display:none;">Dashboard</button>
+  <button id="adminAppointmentsBtn" style="display:none;" onclick="showAdminAppointments()">View Appointments</button>
+  <button id="myAppointmentsBtn" style="display:none;" onclick="showDoctorAppointments()">My Appointments</button>
+</nav>
+
+<!-- Home Page -->
+<section id="home" class="active" style="position:relative; height:100vh; overflow:hidden; margin:0; padding:0;">
+  <!-- Background Slideshow -->
+  <div style="position:absolute; inset:0; z-index:-1;">
+    <img src="https://uploads.onecompiler.io/43gxndmaa/43u3t7gsz/ayurvedic_therapy.jpg" 
+         style="width:100%; height:100%; object-fit:cover; position:absolute; opacity:1; animation:fade1 25s infinite;">
+    <img src="https://uploads.onecompiler.io/43gxndmaa/43n5hg72x/images.jpg" 
+         style="width:100%; height:100%; object-fit:cover; position:absolute; opacity:0; animation:fade2 25s infinite;">
+    <img src="https://uploads.onecompiler.io/43gxndmaa/43n5hg72x/download.jpg" 
+         style="width:100%; height:100%; object-fit:cover; position:absolute; opacity:0; animation:fade3 25s infinite;">
+  </div>
+  <!-- Overlay Welcome Text -->
+  <div style="position:absolute; inset:0; background:rgba(0,0,0,0.5); display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; text-align:center; padding:2rem;">
+    <h1 style="font-size:3rem; margin:0;">🌿 Welcome to GreenLife</h1>
+    <p style="font-size:1.2rem; max-width:650px;">
+      Discover the path to holistic wellness through Ayurveda, Yoga, Nutrition, Physiotherapy, and Massage Therapy.
+    </p>
+  </div>
+  <!-- Services Quick Links -->
+  <div style="position:absolute; bottom:100px; left:50%; transform:translateX(-50%); display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+    <div style="background:rgba(255, 255, 255, 0.9); padding:0.8rem 1.2rem; border-radius:10px; cursor:pointer;" onclick="showPage('services')">Ayurveda</div>
+    <div style="background:rgba(255,255,255,0.9); padding:0.8rem 1.2rem; border-radius:10px; cursor:pointer;" onclick="showPage('services')">Yoga</div>
+    <div style="background:rgba(255, 255, 255, 0.9); padding:0.8rem 1.2rem; border-radius:10px; cursor:pointer;" onclick="showPage('services')">Nutrition</div>
+    <div style="background:rgba(255,255,255,0.9); padding:0.8rem 1.2rem; border-radius:10px; cursor:pointer;" onclick="showPage('services')">Physiotherapy</div>
+    <div style="background:rgba(255,255,255,0.9); padding:0.8rem 1.2rem; border-radius:10px; cursor:pointer;" onclick="showPage('services')">Massage</div>
+  </div>
+</section>
+
+<!-- Login -->
+  <section id="login">
+    <div class="card">
+      <h2>Login</h2>
+      <input id="loginEmail" type="email" placeholder="Email" />
+
+      <div style="position: relative; display: flex; align-items: center;">
+        <input id="loginPass" type="password" placeholder="Password" style="width:100%; padding-right:30px;" />
+        <span id="togglePass" 
+              style="position:absolute; right:8px; cursor:pointer; user-select:none;">
+          👁️
+        </span>
+      </div>
+
+      <button class="submit" onclick="login()">Login</button>
+      <p id="loginMsg"></p>
+    </div>
+  </section>
+
+<!-- Register -->
+<section id="register">
+  <div class="card">
+    <h2>Register</h2>
+    <input id="regName" type="text" placeholder="Full Name" />
+    <input id="regEmail" type="email" placeholder="Email" />
+    <input id="regPass" type="password" placeholder="Password" />
+    <select id="regRole">
+      <option value="client">Client</option>
+      <!--<option value="therapist">Therapist</option> -->
+      <!--<option value="admin">Admin</option> -->
+    </select>
+    <!-- 🔹 New file input for profile picture -->
+    <label for="regPic">Upload Profile Picture:</label>
+    <input id="regPic" type="file" accept="image/*" />
+    
+    <button class="submit" onclick="register()">Create Account</button>
+    <p id="regMsg"></p>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="card" id="services-details">
+  <h2>Our Services</h2>
+
+  <article style="margin-bottom:1rem;">
+    <h3>🌿 Ayurvedic Therapy</h3>
+    <p>
+      A personalized healing system based on your unique <em>dosha</em> balance (Vata, Pitta, Kapha). 
+      Sessions begin with a brief assessment and may include warm herbal-oil techniques and lifestyle guidance.
+    </p>
+    <ul>
+      <li><strong>Key therapies:</strong> Abhyanga (full-body oil massage), Shirodhara (oil stream), Pinda Sweda (herbal poultice), Udvartana (herbal scrub), Nasya (nasal therapy).</li>
+      <li><strong>Helps with:</strong> stress, poor sleep, joint/muscle pain, digestive discomfort, skin balance, overall vitality.</li>
+      <li><strong>What to expect:</strong> 60–90 minute sessions; therapist selects oils/herbs to suit your constitution and season.</li>
+      <li><strong>Programs:</strong> Single sessions, 3–7 day rejuvenation plans; (full Panchakarma available on request if clinically indicated).</li>
+      <li><strong>Safety:</strong> Please inform us about pregnancy, active infections, fever, or recent surgery before booking.</li>
+    </ul>
+  </article>
+
+  <article style="margin-bottom:1rem;">
+    <h3>🧘 Yoga &amp; Meditation Classes</h3>
+    <p>
+      Movement, breath and mindfulness to build strength, flexibility and nervous-system balance. Options for every level.
+    </p>
+    <ul>
+      <li><strong>Class styles:</strong> Hatha (foundations), Vinyasa (flow), Restorative/Yin (deep relaxation), Gentle/Therapeutic, Breathwork (Prāṇāyāma), Guided Meditation.</li>
+      <li><strong>Benefits:</strong> improved posture, core strength, mobility, focus, better sleep and stress resilience.</li>
+      <li><strong>Formats:</strong> 60-minute group classes; 1:1 therapeutic sessions tailored to injuries or specific goals.</li>
+      <li><strong>Who it’s for:</strong> beginners to advanced; athletes; office workers; prenatal/postnatal with modifications.</li>
+      <li><strong>Notes:</strong> Share any injuries or conditions so we can adapt poses and loads safely.</li>
+    </ul>
+  </article>
+
+  <article style="margin-bottom:1rem;">
+    <h3>🍎 Nutrition &amp; Diet Consultation</h3>
+    <p>
+      Practical, sustainable food plans aligned to your goals and (if you wish) your Ayurvedic constitution.
+    </p>
+    <ul>
+      <li><strong>Assessment:</strong> health history, current eating pattern, lifestyle, preferences, and goals.</li>
+      <li><strong>Plan includes:</strong> customized meal outline, portion guidance, grocery list ideas, habit strategies, optional supplement review.</li>
+      <li><strong>Focus areas:</strong> weight management, metabolic health (blood sugar, cholesterol), gut balance, energy and immunity.</li>
+      <li><strong>Follow-up:</strong> review every 2–4 weeks to track progress and fine-tune your plan.</li>
+      <li><strong>Coordination:</strong> we can liaise with your physician/therapist when medical nutrition therapy is needed.</li>
+    </ul>
+  </article>
+
+  <article style="margin-bottom:1rem;">
+    <h3>🏃 Physiotherapy</h3>
+    <p>
+      Evidence-based assessment and rehab to restore pain-free movement, speed recovery and prevent re-injury.
+    </p>
+    <ul>
+      <li><strong>Conditions:</strong> neck/back pain, shoulder/knee issues, sports injuries, post-operative rehab, arthritis, repetitive-strain.</li>
+      <li><strong>Methods:</strong> manual therapy &amp; mobilizations, targeted exercise therapy, posture and gait retraining, taping &amp; neuromuscular re-education; electrotherapy when indicated.</li>
+      <li><strong>What to expect:</strong> 45–60 minute sessions with a home program and clear milestones; periodic re-testing.</li>
+      <li><strong>Goals:</strong> reduce pain and swelling, restore strength &amp; range of motion, build capacity for daily life and sport.</li>
+      <li><strong>Safety:</strong> bring imaging/reports if available; tell us about red-flag symptoms (unexplained weight loss, severe trauma, fever, numbness/weakness).</li>
+    </ul>
+  </article>
+
+  <article>
+    <h3>💆 Massage Therapy</h3>
+    <p>
+      Targeted hands-on treatments to release tension, improve circulation and calm the nervous system.
+    </p>
+    <ul>
+      <li><strong>Techniques:</strong> Swedish (relaxation), Deep Tissue &amp; Trigger Point (knot release), Aromatherapy, Reflexology, Hot Stone, Prenatal-safe options.</li>
+      <li><strong>Benefits:</strong> reduced muscle tightness and headaches, better range of motion, improved sleep and mood.</li>
+      <li><strong>Session lengths:</strong> 30-, 60-, or 90-minute appointments; focus areas or full-body options.</li>
+      <li><strong>Add-ons:</strong> herbal oils, heat therapy, stretching—chosen to match your goals that day.</li>
+      <li><strong>Contraindications:</strong> open wounds, active skin infections, acute fever; please share any medical conditions or pregnancy.</li>
+    </ul>
+  </article>
+
+  <hr style="margin:1rem 0; border:none; border-top:1px solid #e5e7eb;" />
+
+  <div>
+    <h3>How It Works</h3>
+    <ol>
+      <li><strong>Book:</strong> choose a service and time that suits you.</li>
+      <li><strong>Consult:</strong> your practitioner listens, evaluates and explains options.</li>
+      <li><strong>Personalize:</strong> receive a plan tailored to your body, schedule and preferences.</li>
+      <li><strong>Follow-through:</strong> we track progress and adjust for lasting results.</li>
+    </ol>
+  </div>
+
+  <div style="position:absolute; bottom:100px; left:50%; transform:translateX(-50%); display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+    <div style="background:#d1fae5; padding:0.8rem 1.2rem; border-radius:10px; cursor:pointer;" onclick="showPage('Ayurveda')">Ayurveda</div>
+    <div style="background:#d1fae5; padding:0.8rem 1.2rem; border-radius:10px; cursor:pointer;" onclick="showPage('Yoga')">Yoga</div>
+    <div style="background:#d1fae5; padding:0.8rem 1.2rem; border-radius:10px; cursor:pointer;" onclick="showPage('Nutrition')">Nutrition</div>
+    <div style="background:#d1fae5; padding:0.8rem 1.2rem; border-radius:10px; cursor:pointer;" onclick="showPage('Physiotherapy')">Physiotherapy</div>
+    <div style="background:#d1fae5; padding:0.8rem 1.2rem; border-radius:10px; cursor:pointer;" onclick="showPage('Massage')">Massage</div>
+  </div>
+</div>
+</section>
+
+<section id="Ayurveda" style="padding:2rem; background:#f4f9f4;">
+  <h2 style="text-align:center; color:var(--primary);">🌿 Ayurveda Specialists</h2>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem; margin-top:2rem;">
+    <div style="background:white; padding:1rem; border-radius:12px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="https://uploads.onecompiler.io/43gxndmaa/43u42ymyh/download%20(2).jpg" alt="Dr. Anjali" style="width:100%; height:200px; object-fit:cover; border-radius:10px;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Dr. Anjali Perera</h3>
+      <p>Senior Ayurvedic Consultant<br />15+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+    <div style="background:white; padding:1rem; border-radius:12px; box-shadow:0 3px 8px rgba(0login,0,0,0.1); text-align:center;">
+      <img src="https://uploads.onecompiler.io/43gxndmaa/43u42ymyh/download%20(3).jpg" alt="Dr. Kumara" style="width:100%; height:200px; object-fit:cover; border-radius:10px;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Dr. Kumara Silva</h3>
+      <p>Ayurveda &amp; Panchakarma Specialist<br />10+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+    <div style="background:white; padding:1rem; border-radius:12px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="https://uploads.onecompiler.io/43gxndmaa/43u42ymyh/download%20(4).jpg" alt="Dr. Meera" style="width:100%; height:200px; object-fit:cover; border-radius:10px;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Dr. Meera Jayasinghe</h3>
+      <p>Specialist in Herbal Medicine<br />12+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+  </div>
+</section>
+
+<section id="Yoga" style="padding:2rem; background:#f4f9f4;">
+  <h2 style="text-align:center; color:var(--primary);">🧘 Yoga Specialists</h2>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem; margin-top:2rem;">
+    <div style="background:white; padding:1rem; border-radius:12px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="https://uploads.onecompiler.io/43u57y76j/43u57xvxx/images.jpeg" alt="Adriene Mishler" style="width:100%; height:200px; object-fit:cover; border-radius:10px;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Adriene Mishler</h3>
+      <p>Senior Yoga Teacher<br />27+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+    <div style="background:white; padding:1rem; border-radius:12px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="https://uploads.onecompiler.io/43u57y76j/43u57xvxx/download.jpeg" alt="Tirumalai Krishnamacharya" style="width:100%; height:200px; object-fit:cover; border-radius:10px;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Tirumalai Krishnamacharya</h3>
+      <p>Yoga Specialist<br />10+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+    <div style="background:white; padding:1rem; border-radius:12px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="https://uploads.onecompiler.io/43u57y76j/43u57xvxx/download%20(1).jpeg" alt="Swami Sivananda" style="width:100%; height:200px; object-fit:cover; border-radius:10px;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Swami Sivananda</h3>
+      <p>Specialist in Herbal Medicine<br />12+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+  </div>
+</section>
+
+<section id="Nutrition" style="padding:2rem; background:#f4f9f4;">
+  <h2 style="text-align:center; color:var(--primary);">🍎 Nutrition</h2>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem; margin-top:2rem;">
+    <div style="background:white; padding:1rem; border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="C:\xampp\htdocs\Wellness Project\images\AnandaChandrasekara.jpg" 
+          alt="Prof. Ananda Chandrasekara"
+          style="width:90%; height:400px; object-fit:cover; border-radius:15px; margin:auto; display:block;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Prof. Ananda Chandrasekara</h3>
+      <p>President of The Nutrition Society<br />17+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+    <div style="background:white; padding:1rem; border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="C:\xampp\htdocs\Wellness Project\images\Rathnayake.jpg" 
+          alt="Dr. Kumari Rathnayake"
+          style="width:90%; height:400px; object-fit:cover; border-radius:15px; margin:auto; display:block;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Dr. Kumari Rathnayake</h3>
+      <p>Vice President of The Nutrition Society<br />10+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+    <div style="background:white; padding:1rem; border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="C:\xampp\htdocs\Wellness Project\images\RanilJayawardena.webp" 
+          alt="Prof. Ranil Jayawardena"
+          style="width:90%; height:400px; object-fit:cover; border-radius:15px; margin:auto; display:block;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Prof. Ranil Jayawardena</h3>
+      <p>Dietitian & Nutritionist<br />7+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+  </div>
+</section>
+
+<section id="Physiotherapy" style="padding:2rem; background:#f4f9f4;">
+  <h2 style="text-align:center; color:var(--primary);">🏃 Physiotherapy</h2>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem; margin-top:2rem;">
+    <div style="background:white; padding:1rem; border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="C:\xampp\htdocs\Wellness Project\images\IsuruWeerasinghe.jpg" 
+          alt="Prof. Isuru Weerasinghe"
+          style="width:90%; height:400px; object-fit:cover; border-radius:15px; margin:auto; display:block;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Prof. Isuru Weerasinghe</h3>
+      <p>President of The Physiotherapy<br />17+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+    <div style="background:white; padding:1rem; border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="C:\xampp\htdocs\Wellness Project\images\ThisuriFernando.jpg" 
+          alt="Dr. Thisuri Fernando"
+          style="width:90%; height:400px; object-fit:cover; border-radius:15px; margin:auto; display:block;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Dr. Thisuri Fernando</h3>
+      <p>Vice President of The Physiotherapy<br />10+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+  </div>
+</section>
+
+<section id="Massage" style="padding:2rem; background:#f4f9f4;">
+  <h2 style="text-align:center; color:var(--primary);">💆 Massage Therapy</h2>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem; margin-top:2rem;">
+    <div style="background:white; padding:1rem; border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="C:\xampp\htdocs\Wellness Project\images\PrasadithRabukwella.jpg" 
+          alt="Prof. Prasadith Rambukwella"
+          style="width:90%; height:400px; object-fit:cover; border-radius:15px; margin:auto; display:block;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Prof. Prasadith Rambukwella</h3>
+      <p>personal massage services<br />8+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+    <div style="background:white; padding:1rem; border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="C:\xampp\htdocs\Wellness Project\images\RosheldeSilva.png" 
+          alt="Dr. Roshel de Silva"
+          style="width:90%; height:400px; object-fit:cover; border-radius:15px; margin:auto; display:block;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Dr. Roshel de Silva</h3>
+      <p>A registered massage therapist.<br />5+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+        <div style="background:white; padding:1rem; border-radius:8px; box-shadow:0 3px 8px rgba(0,0,0,0.1); text-align:center;">
+      <img src="C:\xampp\htdocs\Wellness Project\images\AsankaEdirisinghe.jpg" 
+          alt="Dr. Asanka Edirisinghe"
+          style="width:90%; height:400px; object-fit:cover; border-radius:15px; margin:auto; display:block;" />
+      <h3 style="margin:0.8rem 0; color:var(--primary);">Dr. Asanka Edirisinghe</h3>
+      <p> Specializes in deep tissue massage for the Sri Lankan Army and national sports teams.<br />10+ years experience</p>
+      <a href="#appointments" style="color:var(--primary); text-decoration:underline; font-weight:bold;" onclick="showPage('appointments')">Book Appointment</a>
+    </div>
+  </div>
+</section>
+
+<!-- Appointments -->
+<section id="appointments">
+  <div class="card">
+    <h2>Book Appointment</h2>
+    <label for="name">Name:</label>
+    <input id="name" type="text" />
+    
+    <label for="age">Age:</label>
+    <input id="age" type="number" min="1" max="120" />
+    
+    <label for="temail">Email:</label>
+    <input id="temail" type="email" required />
+    
+    
+    <label for="apptService">Appointment You Need:</label>
+    <select id="apptService" onchange="showAvailability()">
+      <option value="">-- Select a Service --</option>
+      <option value="AyurvedaAnjaliPerera">Ayurvedic Therapy - Dr. Anjali Perera</option>
+      <option value="AyurvedaKumaraSilva">Ayurvedic Therapy - Dr. Kumara Silva</option>
+      <option value="AyurvedaMeeraJayasinghe">Ayurvedic Therapy - Dr. Meera Jayasinghe</option>
+      <option value="YogaAdrieneMishler">Yoga &amp; Meditation - Adriene Mishler</option>
+      <option value="YogaTirumalaiKrishnamacharya">Yoga &amp; Meditation - Tirumalai Krishnamacharya</option>
+      <option value="YogaSwamiSivananda">Yoga &amp; Meditation - Swami Sivananda</option>
+      <option value="NutritionAnandaChandrasekara">Nutrition &amp; Nutrition - Prof. Ananda Chandrasekara</option>
+      <option value="NutritionKumariRathnayake">Nutrition &amp; Nutrition - Dr. Kumari Rathnayake</option>
+      <option value="NutritionRanilJayawardena">Nutrition &amp; Nutrition - Prof. Ranil Jayawardena</option>
+      <option value="PhysioIsuruWeerasinghe">Physiotherapy &amp; Prof. Isuru Weerasinghe </option>
+      <option value="PhysioThisuriFernando">Physiotherapy &amp; Dr. Thisuri Fernando</option>
+      <option value="MassagePrasadithRambukwella">Massage Therapy &amp; Prof. Prasadith Rambukwella</option>
+      <option value="MassageRosheldeSilva">Massage Therapy &amp; Dr. Roshel de Silva</option>
+      <option value="MassageAsankaEdirisinghe">Massage Therapy &amp; Dr. Asanka Edirisinghe</option>
+    </select>
+
+    <label for="apptDate">Appointment Date:</label>
+    <input id="apptDate" type="date">
+
+    <button class="submit" onclick="bookAppointment()">Book</button>
+    <p id="apptMsg"></p>
+  </div>
+</section>
+
+<!-- Availability Sections -->
+ <!-- Ayurveda -->
+<section id="AyurvedaAnjaliPerera" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Monday  = 09.00AM – 11.00AM 
+      <button onclick="selectSlot('AyurvedaAnjaliPerera','Monday','09:00')">Add</button>
+    </p>
+    <p>Wednesday = 09.00AM – 11.00AM
+      <button onclick="selectSlot('AyurvedaAnjaliPerera','Wednnesday','09:00')">Add</button>
+    </p>
+  </div>
+</section>
+<section id="AyurvedaKumaraSilva" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Tuesday = 10.00AM – 12.00PM
+      <button onclick="selectSlot('AyurvedaKumaraSilva','Tuesday','10:00')">Add</button>
+    </p>
+    <p>Thursday = 02.00PM – 04.00PM
+      <button onclick="selectSlot('AyurvedaKumaraSilva','Thursday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+<section id="AyurvedaMeeraJayasinghe" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Monday = 10.00AM – 12.00PM
+      <button onclick="selectSlot('AyurvedaMeeraJayasinghe','Monday','10:00')">Add</button>
+    </p>
+    <p>Friday = 02.00PM – 04.00PM
+      <button onclick="selectSlot('AyurvedaMeeraJayasinghe','Friday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+
+<!-- Yoga -->
+<section id="YogaAdrieneMishler" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Tuesday = 10.00AM – 12.00PM
+      <button onclick="selectSlot('YogaAdrieneMishler','Tuesday','10:00')">Add</button>
+    </p>
+    <p>Thursday = 02.00PM – 04.00PM
+      <button onclick="selectSlot('YogaAdrieneMishler','Thursday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+<section id="YogaTirumalaiKrishnamacharya" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Tuesday = 02.00PM – 05.00PM
+      <button onclick="selectSlot('YogaTirumalaiKrishnamacharya','Tuesday','10:00')">Add</button>
+    </p>
+    <p>Thursday = 02.00PM – 04.00PM
+      <button onclick="selectSlot('YogaTirumalaiKrishnamacharya','Thursday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+<section id="YogaSwamiSivananda" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Tuesday = 10.00AM – 12.00PM
+      <button onclick="selectSlot('YogaSwamiSivananda','Tuesday','10:00')">Add</button>
+    </p>
+    <p>Thursday = 05.00PM – 07.00PM
+      <button onclick="selectSlot('YogaSwamiSivananda','Thursday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+
+<!-- Nutrition -->
+<section id="NutritionAnandaChandrasekara" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Tuesday = 10.00AM – 12.00PM
+      <button onclick="selectSlot('NutritionAnandaChandrasekara','Tuesday','10:00')">Add</button>
+    </p>
+    <p>Thursday = 02.00PM – 04.00PM
+      <button onclick="selectSlot('NutritionAnandaChandrasekara','Thursday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+<section id="NutritionKumariRathnayake" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Tuesday = 02.00PM – 05.00PM
+      <button onclick="selectSlot('NutritionKumariRathnayake','Tuesday','10:00')">Add</button>
+    </p>
+    <p>Thursday = 02.00PM – 04.00PM
+      <button onclick="selectSlot('NutritionKumariRathnayake','Thursday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+<section id="NutritionRanilJayawardena" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Tuesday = 10.00AM – 12.00PM
+      <button onclick="selectSlot('NutritionRanilJayawardena','Tuesday','10:00')">Add</button>
+    </p>
+    <p>Thursday = 05.00PM – 07.00PM
+      <button onclick="selectSlot('NutritionRanilJayawardena','Thursday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+
+<!-- Physio -->
+<section id="PhysioIsuruWeerasinghe" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Tuesday = 08.00AM – 11.00PM
+      <button onclick="selectSlot('PhysioIsuruWeerasinghe','Tuesday','10:00')">Add</button>
+    </p>
+    <p>Thursday = 01.00PM – 03.00PM
+      <button onclick="selectSlot('PhysioIsuruWeerasinghe','Thursday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+<section id="PhysioThisuriFernando" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Tuesday = 07.00AM – 10.00AM
+      <button onclick="selectSlot('PhysioThisuriFernando','Tuesday','10:00')">Add</button>
+    </p>
+    <p>Thursday = 01.00PM – 03.30PM
+      <button onclick="selectSlot('PhysioThisuriFernando','Thursday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+
+<!-- Massage -->
+<section id="MassagePrasadithRambukwella" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Tuesday = 10.00AM – 12.00PM
+      <button onclick="selectSlot('MassagePrasadithRambukwella','Tuesday','10:00')">Add</button>
+    </p>
+    <p>Thursday = 02.00PM – 04.00PM
+      <button onclick="selectSlot('MassagePrasadithRambukwella','Thursday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+<section id="MassageRosheldeSilva" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Tuesday = 02.00PM – 05.00PM
+      <button onclick="selectSlot('MassageRosheldeSilva','Tuesday','10:00')">Add</button>
+    </p>
+    <p>Thursday = 02.00PM – 04.00PM
+      <button onclick="selectSlot('MassageRosheldeSilva','Thursday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+<section id="MassageAsankaEdirisinghe" class="availability" style="display:none;">
+  <div class="card">
+    <p><strong>Available Days And Time</strong></p>
+    <p>Tuesday = 10.00AM – 12.00PM
+      <button onclick="selectSlot('MassageAsankaEdirisinghe','Tuesday','10:00')">Add</button>
+    </p>
+    <p>Thursday = 05.00PM – 07.00PM
+      <button onclick="selectSlot('MassageAsankaEdirisinghe','Thursday','02:00')">Add</button>
+    </p>
+  </div>
+</section>
+
+<!-- Queries -->
+<section id="queries">
+  <div class="card">
+    <h2>Submit Query</h2>
+    <textarea id="queryText" placeholder="Write your question..."></textarea>
+    <button class="submit" onclick="submitQuery()">Submit</button>
+    <p id="queryMsg"></p>
+  </div>
+</section>
+
+<!-- ✅ Admin Dashboard -->
+<section id="admin">
+  <div class="card">
+    <h2>Admin Dashboard</h2>
+    <h3>Registered Users</h3>
+    <table border="1" width="100%" cellpadding="6" style="margin-bottom:20px; border-collapse:collapse;">
+      <thead style="background:#d1fae5;">
+        <tr>
+          <th>Picture</th><th>Name</th><th>Email</th><th>Role</th>
+        </tr>
+      </thead>
+      <tbody id="adminUsers"></tbody>
+    </table>
+
+    <h3>Appointments</h3>
+    <table border="1" width="100%" cellpadding="6" style="border-collapse:collapse;">
+      <thead style="background:#fef9c3;">
+      <tr>
+        <th>User (Email)</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Date</th>
+        <th>Service</th>
+        <th>Time</th>
+        <th>token</th>
+      </tr>
+    </thead>
+      <tbody id="adminAppointments"></tbody>
+    </table>
+    <button onclick="printAdminDashboard()">🖨️ Print / Save PDF</button>
+  </div>
+</section>
+
+<!-- Print Page -->
+<section id="doctorAppointmentsTab" style="display:none; padding:2rem;">
+  <div class="card">
+    <h2>Your Appointments</h2>
+    <div id="doctorAppointmentsContent"></div>
+    <button onclick="printDoctorAppointments()">🖨️ Print / Save PDF</button>
+  </div>
+</section>
+
+<!-- Admin Appointments Page -->
+<section id="adminAppointmentsTab" style="display:none;">
+  <div class="card">
+    <h2>Appointments</h2>
+    <div id="adminAppointmentsContent"></div>
+    <button onclick="printAdminAppointments()"> 🖨️ Print  Save PDF</button>
+  </div>
+</section>
+
+  <!-- Profile Avatar (Top-right corner) -->
+  <div id="userAvatar" style="position:fixed; top:15px; right:15px; z-index:1000; display:none;">
+    <img id="avatarImg" 
+         src="C:\xampp\htdocs\Wellness Project\images\mine.jpg" 
+         alt="User Avatar"
+         style="width:80px; height:80px; border-radius:70%; object-fit:cover; box-shadow:0 2px 5px rgba(0,0,0,0.2); cursor:pointer;">
+  </div>
+
+<!-- Footer with corrected location + colored icons -->
+<footer id="contactBar" aria-label="Location and contact information">
+  <div class="location-block">
+    <!-- Robust Maps embed using address query (no pb parameter) -->
+    <iframe
+      title="GreenLife Wellness Location"
+      src="https://www.google.com/maps?q=252%2FA4%2C%20Methodist%20Church%2C%20Galle%20Road%2C%20Colombo%2003&output=embed"
+      width="100%"
+      height="220"
+      style="border:0;"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen>
+    </iframe>
+
+    <div class="location-text">
+      <h3>GreenLife Wellness</h3>
+      <p>📍 252/A4, Methodist Church, Galle Road, Colombo 03</p>
+      <p>☎️ <a href="tel:+94743548506">+94 74 354 8506</a></p>
+      <p><a href="https://www.google.com/maps?q=252%2FA4%2C%20Methodist%20Church%2C%20Galle%20Road%2C%20Colombo%2003" target="_blank" rel="noopener">Open in Google Maps</a></p>
+    </div>
+  </div>
+
+  <div class="social-bar">
+    <a id="igLink" href="#" target="_blank" rel="noopener" class="pill">
+      <i class="bi bi-instagram brand-icon instagram-gradient" aria-hidden="true"></i>
+      <span>@dhanushker</span>
+    </a>
+
+    <a id="fbLink" href="#" target="_blank" rel="noopener" class="pill">
+      <i class="bi bi-facebook brand-icon facebook-brand" aria-hidden="true"></i>
+      <span>Facebook</span>
+    </a>
+
+    <a id="ytLink" href="#" target="_blank" rel="noopener" class="pill">
+      <i class="bi bi-youtube brand-icon youtube-brand" aria-hidden="true"></i>
+      <span>YouTube</span>
+    </a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+  //const DB_KEY = "greenlife-db";
+  //let db = JSON.parse(localStorage.getItem(DB_KEY)) || { users: [], appointments: [], queries: [] };
+  //let currentUser = null;
+
+  (function(){
+     emailjs.init("_JO4XuEa6EWcidkKk"); // Replace with your public key
+  })();
+
+  // 📧 Email confirmation function using EmailJS
+function sendEmailConfirmation(emailVal, nameVal, serviceVal, latestBooking) {
+  // Ensure appointmentDate is a Date object
+  const appointmentDate = new Date(latestBooking.appointmentDate);
+  
+  // Ensure appointmentTime is a Date object
+  let appointmentTime;
+  if (latestBooking.appointmentTime instanceof Date) {
+    appointmentTime = latestBooking.appointmentTime;
+  } else {
+    appointmentTime = new Date(latestBooking.appointmentTime);
+  }
+
+  const templateParams = {
+    to_email: emailVal,
+    to_name: nameVal,
+    service: serviceVal,
+    date: appointmentDate.toISOString().split("T")[0],
+    time: appointmentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    token: latestBooking.tokenId
+  };
+
+  console.log("Sending email with params: ", templateParams);
+
+  emailjs.send("service_1isa5bc", "template_lleyys8", templateParams)
+    .then(function(response) {
+       console.log("✅ Email sent successfully!", response.status, response.text);
+       alert("✅ Confirmation email sent!");
+    }, function(error) {
+       console.error("❌ Failed to send email.", error);
+       alert("❌ Failed to send confirmation email. Please try again.");
+    });
+}
+
+   // Simple Router
+  // Simple Router (merged version)
+  function showPage(pageId) {
+      document.querySelectorAll("section").forEach(sec => {
+          sec.style.display = "none";          // hide all
+          sec.classList.remove("active");      // remove active class
+      });
+  
+      const page = document.getElementById(pageId);
+      if (page) {
+          page.style.display = "block";        // show target
+          page.classList.add("active");        // mark as active
+      }
+  }
+
+  // Store bookings in memory (can be later stored in database/server)
+let bookings = {};
+let latestBooking = null; // global
+
+function selectSlot(doctorId, day, startTime) {
+    const today = new Date();
+    const appointmentDate = getNextDayDate(today, day);
+
+    // Each slot key is unique per doctor/day/time
+    const slotKey = `${doctorId}_${day}_${startTime}`;
+    if (!bookings[slotKey]) bookings[slotKey] = [];
+
+    if (bookings[slotKey].length >= 6) {
+        alert("Sorry! Only 6 appointments allowed per slot.");
+        return;
+    }
+
+    // Doctor prefix (first 3 letters uppercase)
+    const doctorPrefix = doctorId.slice(0, 3).toUpperCase();
+
+    // Map weekdays to 2-letter codes
+    const dayCodes = {
+        "Sunday": "SU", "Monday": "MO", "Tuesday": "TU",
+        "Wednesday": "WE", "Thursday": "TH", "Friday": "FR", "Saturday": "SA"
+    };
+
+    // Get all unique slots for this doctor to determine slot index
+    let doctorSlots = Object.keys(bookings)
+        .filter(k => k.startsWith(doctorId))
+        .map(k => k.split("_")[1] + "_" + k.split("_")[2]); // day_time
+    doctorSlots = [...new Set(doctorSlots)];
+    const slotIndex = doctorSlots.indexOf(`${day}_${startTime}`) + 1;
+
+    // Booking sequence number within this slot
+    const bookingNumber = bookings[slotKey].length + 1;
+
+    // Generate token: PREFIX-slotIndex.DAYCODE.bookingNumber
+    const tokenId = `${doctorPrefix}-${slotIndex}.${dayCodes[day]}.${bookingNumber}`;
+
+    // Calculate appointment time (30 min increments)
+    let [hour, minute] = startTime.split(":").map(Number);
+    let appointmentTime = new Date(appointmentDate);
+    appointmentTime.setHours(hour, minute + 30 * (bookingNumber - 1));
+
+    // Save booking
+    bookings[slotKey].push({ tokenId, appointmentTime });
+
+    // Save latest booking globally
+    latestBooking = { doctorId, appointmentDate, appointmentTime, tokenId };
+
+    // Fill form
+    document.getElementById("apptDate").value = appointmentDate.toISOString().split("T")[0];
+    document.getElementById("apptMsg").innerText =
+        `Your booking is confirmed! Token: ${tokenId}, Time: ${appointmentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+
+    // Hide all availability after selecting slot
+    document.querySelectorAll('.availability').forEach(sec => sec.style.display = 'none');
+}
+
+// Utility: Find next date for a given weekday
+function getNextDayDate(startDate, weekday) {
+    const dayMap = {
+        "Sunday": 0, "Monday": 1, "Tuesday": 2, "Wednesday": 3,
+        "Thursday": 4, "Friday": 5, "Saturday": 6
+    };
+    let result = new Date(startDate);
+    while (result.getDay() !== dayMap[weekday]) {
+        result.setDate(result.getDate() + 1);
+    }
+    return result;
+}
+
+    // Register
+  // Register
+function register() {
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const pass = document.getElementById("regPass").value;
+  const role = document.getElementById("regRole").value;
+  const picInput = document.getElementById("regPic");
+
+  if (!name || !email || !pass) {
+    document.getElementById("regMsg").innerText = "⚠️ Please fill all fields.";
+    return;
+  }
+
+  // Create FormData to send to PHP
+  const formData = new FormData();
+  formData.append("name", name);
+  formData.append("email", email);
+  formData.append("pass", pass);
+  formData.append("role", role);
+
+  if (picInput.files && picInput.files[0]) {
+    formData.append("pic", picInput.files[0]);
+  }
+
+  // Send data to PHP
+  fetch("register.php", {
+    method: "POST",
+    body: formData
+  })
+  .then(res => res.text())
+  .then(msg => {
+    document.getElementById("regMsg").innerText = msg;
+  })
+  .catch(err => {
+    document.getElementById("regMsg").innerText = "❌ Error: " + err;
+  });
+}
+
+
+function saveUser(name, email, pass, role, pic) {
+  // Create FormData to send to PHP
+  const formData = new FormData();
+  formData.append("name", name);
+  formData.append("email", email);
+  formData.append("pass", pass);
+  formData.append("role", role);
+
+  if (pic) {
+    // Convert Base64 pic to Blob if needed (from FileReader)
+    const byteString = atob(pic.split(",")[1]);
+    const ab = new ArrayBuffer(byteString.length);
+    const ia = new Uint8Array(ab);
+    for (let i = 0; i < byteString.length; i++) {
+      ia[i] = byteString.charCodeAt(i);
+    }
+    const blob = new Blob([ab], { type: "image/png" });
+    formData.append("pic", blob, "profile.png");
+  }
+
+  // Send data to PHP
+  fetch("register.php", {
+    method: "POST",
+    body: formData
+  })
+  .then(res => res.text())
+  .then(msg => {
+    document.getElementById("regMsg").innerText = msg;
+
+    if (msg.includes("✅")) {
+      // Reset form
+      document.getElementById("regName").value = "";
+      document.getElementById("regEmail").value = "";
+      document.getElementById("regPass").value = "";
+      document.getElementById("regRole").selectedIndex = 0;
+      document.getElementById("regPic").value = "";
+    }
+  })
+  .catch(err => {
+    document.getElementById("regMsg").innerText = "❌ Error: " + err;
+  });
+}
+
+
+  // --- Admin special credentials ---
+  const ADMIN_CREDENTIALS = {
+    name: "Admin",
+    email: "Admin@gmail.com",
+    pass: "Admin123",
+    role: "admin"
+  };
+
+  const DOCTORS = [
+    { name: "Dr. Anjali Perera", email: "anjali@clinic.com", pass: "anjali123", service: "AyurvedaAnjaliPerera", role: "doctor" },
+    { name: "Dr. Kumara Silva", email: "kumara@clinic.com", pass: "kumara123", service: "AyurvedaKumaraSilva", role: "doctor" },
+    { name: "Dr. Meera Jayasinghe", email: "meera@clinic.com", pass: "meera123", service: "AyurvedaMeeraJayasinghe", role: "doctor" },
+    { name: "Adriene Mishler", email: "adriene@yoga.com", pass: "adriene123", service: "YogaAdrieneMishler", role: "doctor" },
+{ name: " Tirumalai Krishnamacharya", email: " Tirumalai@clinic.com", pass: " Tirumalai123", service: " Tirumalai Krishnamacharya", role: "doctor" },
+{ name: " Swami Sivananda", email: " Swami@clinic.com", pass: " Swami123", service: " Swami Sivananda", role: "doctor" },
+{ name: " Prof. Ananda Chandrasekara", email: " Ananda@clinic.com", pass: " Ananda123", service: " Prof. Ananda Chandrasekara", role: "doctor" },
+{ name: " Dr. Kumari Rathnayake", email: " Kumari@clinic.com", pass: " Kumari123", service: " Dr. Kumari Rathnayake", role: "doctor" },
+{ name: " Prof. Ranil Jayawardena", email: " Ranil@clinic.com", pass: " Ranil123", service: " Prof. Ranil Jayawardena", role: "doctor" },
+{ name: "Prof. Isuru Weerasinghe", email: "Isuru@clinic.com", pass: "Isuru123", service: "Prof. Isuru Weerasinghe", role: "doctor" },
+{ name: "Dr. Thisuri Fernando", email: "Thisuri@clinic.com", pass: "Thisuri123", service: "Dr. Thisuri Fernando", role: "doctor" },
+{ name: "Prof. Prasadith Rambukwella", email: "Prasadith@clinic.com", pass: "Prasadith123", service: "Prof. Prasadith Rambukwella", role: "doctor" },
+{ name: "Dr. Roshel de Silva", email: "Roshel@clinic.com", pass: "Roshel123", service: "Dr. Roshel de Silva", role: "doctor" },
+{ name: "Dr. Asanka Edirisinghe", email: "Asanka@clinic.com", pass: "Asanka123", service: "Dr. Asanka Edirisinghe", role: "doctor" }
+  ];
+  
+  // --- Show Admin Dashboard if admin logs in ---
+  function showAdminDashboard() {
+  // Fetch users from PHP
+    fetch("get_users.php")
+      .then(res => res.json())
+      .then(users => {
+        const userTable = document.getElementById("adminUsers");
+        userTable.innerHTML = users.map(u =>
+          `<tr>
+            <td>${u.pic ? `<img src="data:image/jpeg;base64,${u.pic}" style="width:50px; height:50px; border-radius:50%; object-fit:cover;">` : "—"}</td>
+            <td>${u.name}</td>
+            <td>${u.email}</td>
+            <td>${u.role}</td>
+          </tr>`
+        ).join("");
+      })
+      .catch(err => console.error("Error fetching users:", err));
+
+    // Fetch appointments from PHP
+    fetch("get_appointments.php")
+      .then(res => res.json())
+      .then(appointments => {
+        const apptTable = document.getElementById("adminAppointments");
+        apptTable.innerHTML = appointments.map(a =>
+          `<tr>
+            <td>${a.user}</td>
+            <td>${a.name || "—"}</td>
+            <td>${a.age || "—"}</td>
+            <td>${a.date}</td>
+            <td>${a.service}</td>
+            <td>${a.time}</td>
+            <td>${a.token}</td>
+          </tr>`
+        ).join("");
+      })
+      .catch(err => console.error("Error fetching appointments:", err));
+  }
+
+
+ function showAdminAppointments() {
+  if (!currentUser || currentUser.role !== "admin") return;
+
+  // Use your existing page switcher
+  showPage("adminAppointmentsTab");
+
+    const contentDiv = document.getElementById("adminAppointmentsContent");
+
+    // Fetch appointments from PHP
+    fetch("get_appointments.php")
+      .then(res => res.json())
+      .then(appointments => {
+        if (!appointments || appointments.length === 0) {
+          contentDiv.innerHTML = "<p>No appointments found.</p>";
+          return;
+        }
+
+        // Group appointments by date and service
+        const grouped = {};
+        appointments.forEach(a => {
+          if (!a.date || !a.service) return; // skip invalid records
+          if (!grouped[a.date]) grouped[a.date] = {};
+          if (!grouped[a.date][a.service]) grouped[a.date][a.service] = [];
+          grouped[a.date][a.service].push(a);
+        });
+
+        let html = '';
+        const sortedDates = Object.keys(grouped).sort((a, b) => new Date(a) - new Date(b));
+
+        sortedDates.forEach(date => {
+          html += `<h3 style="margin-top:15px; margin-bottom:10px;">Date: ${date}</h3>`;
+
+          for (const service in grouped[date]) {
+            html += `<h4 style="margin-left:10px; margin-bottom:5px;">${service}</h4>`;
+            html += `<table border="1" width="90%" cellpadding="6" 
+                        style="margin-left:20px; margin-bottom:20px; border-collapse:collapse;">
+                        <thead style="background:#f0f0f0;">
+                          <tr><th>Name</th><th>Age</th><th>Token</th></tr>
+                        </thead>
+                        <tbody>`;
+            grouped[date][service].forEach(a => {
+              html += `<tr>
+                          <td>${a.name || "—"}</td>
+                          <td>${a.age || "—"}</td>
+                          <td>${a.token || "—"}</td>
+                      </tr>`;
+            });
+            html += `</tbody></table>`;
+          }
+          html += `<div style="height:15px;"></div>`;
+        });
+
+        contentDiv.innerHTML = html;
+      })
+      .catch(err => {
+        console.error("Error fetching appointments:", err);
+        contentDiv.innerHTML = "<p>Error loading appointments.</p>";
+      });
+  }
+
+
+  // 📌 Print Function
+  function printAdminAppointments() {
+      const content = document.getElementById("adminAppointmentsContent").innerHTML;
+      const printWindow = window.open("", "", "width=900,height=700");
+      printWindow.document.write(`
+          <html>
+          <head>
+              <title>Appointments Report</title>
+              <style>
+                  body { font-family: Arial, sans-serif; padding:20px; }
+                  h3 { margin-top:20px; }
+                  table { border-collapse: collapse; width: 100%; margin-bottom:20px; }
+                  th, td { border: 1px solid #333; padding: 6px; text-align: left; }
+                  th { background: #f0f0f0; }
+              </style>
+          </head>
+          <body>
+              <h2>Appointments Report</h2>
+              ${content}
+          </body>
+          </html>
+      `);
+      printWindow.document.close();
+      printWindow.print();
+  }
+
+function showDoctorAppointments() {
+    if (!currentUser || currentUser.role !== "doctor") return;
+
+    // Hide all sections
+    document.querySelectorAll("section").forEach(sec => {
+        sec.style.display = "none";
+    });
+
+    const contentDiv = document.getElementById("doctorAppointmentsContent");
+
+    // Fetch appointments for this doctor from PHP
+    fetch(`get_doctor_appointments.php?service=${encodeURIComponent(currentUser.service)}`)
+        .then(res => res.json())
+        .then(doctorAppointments => {
+            if (!doctorAppointments || doctorAppointments.length === 0) {
+                contentDiv.innerHTML = "<p>No appointments found.</p>";
+                return;
+            }
+
+            // Group by date
+            const grouped = {};
+            doctorAppointments.forEach(a => {
+                if (!grouped[a.date]) grouped[a.date] = [];
+                grouped[a.date].push(a);
+            });
+
+            let html = '';
+            Object.keys(grouped)
+                  .sort((a,b) => new Date(a) - new Date(b))
+                  .forEach(date => {
+                      html += `<h3 style="margin-top:15px; margin-bottom:10px;">Date: ${date}</h3>`;
+                      html += `<table border="1" width="90%" cellpadding="6" style="margin-bottom:20px; border-collapse:collapse;">
+                                  <thead style="background:#f0f0f0;">
+                                    <tr><th>Name</th><th>Age</th><th>Email</th><th>Token</th></tr>
+                                  </thead>
+                                  <tbody>`;
+                      grouped[date].forEach(a => {
+                          html += `<tr>
+                                      <td>${a.name || "—"}</td>
+                                      <td>${a.age || "—"}</td>
+                                      <td>${a.user || "—"}</td>
+                                      <td>${a.token || "—"}</td>
+                                   </tr>`;
+                      });
+                      html += `</tbody></table>`;
+                  });
+
+            contentDiv.innerHTML = html;
+        })
+        .catch(err => {
+            console.error("Error fetching doctor appointments:", err);
+            contentDiv.innerHTML = "<p>Error loading appointments.</p>";
+        });
+
+    // Show only the doctor appointments tab
+    document.getElementById("doctorAppointmentsTab").style.display = "block";
+}
+
+    // Login
+  function login() {
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      const msg = document.getElementById("loginMsg");
+
+      if (!email || !pass) {
+          msg.innerText = "⚠️ Please enter email and password.";
+          clearMsgAfterDelay(msg);
+          return;
+      }
+
+      // Admin login
+      if (email === ADMIN_CREDENTIALS.email && pass === ADMIN_CREDENTIALS.pass) {
+          currentUser = ADMIN_CREDENTIALS;
+          msg.innerText = "✅ Admin logged in successfully!";
+          showPage("admin");
+          showAdminDashboard();
+
+          document.getElementById("avatarImg").src = "images/mine.jpg";  
+          document.getElementById("userAvatar").style.display = "block"; 
+          document.getElementById("dashboardBtn").style.display = "inline-block";
+          document.getElementById("adminAppointmentsBtn").style.display = "inline-block";
+
+          document.getElementById("loginEmail").value = "";
+          document.getElementById("loginPass").value = "";
+          clearMsgAfterDelay(msg);
+          return;
+      }
+
+      // Doctor login
+      const doctor = DOCTORS.find(d => d.email === email && d.pass === pass);
+      if (doctor) {
+          currentUser = doctor;
+          msg.innerText = `✅ Welcome, ${doctor.name}!`;
+
+          document.getElementById("avatarImg").src = "images/doctor.png"; 
+          document.getElementById("userAvatar").style.display = "block";
+
+          document.getElementById("loginEmail").value = "";
+          document.getElementById("loginPass").value = "";
+
+          // Hide admin-only buttons
+          document.getElementById("dashboardBtn").style.display = "none";
+          document.getElementById("adminAppointmentsBtn").style.display = "none";
+
+          // Show doctor-only button
+          document.getElementById("myAppointmentsBtn").style.display = "inline-block";
+
+          // Show normal page (like Home)
+          showPage("home");
+
+          clearMsgAfterDelay(msg);
+          return;
+      }
+      // Normal user login
+      const user = db.users.find(u => u.email === email && u.pass === pass);
+      if (user) {
+          currentUser = user;
+          msg.innerText = `✅ Welcome, ${user.name}!`;
+
+          if (user.pic) {
+              document.getElementById("avatarImg").src = user.pic;
+              document.getElementById("userAvatar").style.display = "block";
+          } else {
+              document.getElementById("userAvatar").style.display = "none";
+          }
+
+          document.getElementById("loginEmail").value = "";
+          document.getElementById("loginPass").value = "";
+
+          showPage("home");
+
+          // Hide admin-only buttons for normal users
+          document.getElementById("dashboardBtn").style.display = "none";
+          document.getElementById("adminAppointmentsBtn").style.display = "none";
+
+          clearMsgAfterDelay(msg);
+      } else {
+          msg.innerText = "❌ Invalid Credentials!";
+          clearMsgAfterDelay(msg);
+      }
+  }
+  
+  // Toggle password visibility
+document.getElementById("togglePass").addEventListener("click", () => {
+    const passField = document.getElementById("loginPass");
+    if (passField.type === "password") {
+        passField.type = "text";
+    } else {
+        passField.type = "password";
+    }
+});
+
+  // 🔹 Utility function to clear messages after 3 seconds
+  function clearMsgAfterDelay(element) {
+    setTimeout(() => {
+      element.innerText = "";
+    }, 3000); // 3000ms = 3 seconds
+  }
+
+  // Appointment
+  function bookAppointment() {
+      if (!currentUser) {
+          document.getElementById("apptMsg").innerText = "⚠️ Please login first.";
+          return;
+      }
+
+      if (!latestBooking) {
+          document.getElementById("apptMsg").innerText = "⚠️ Please select a slot first.";
+          return;
+      }
+
+      const nameVal = document.getElementById("name").value.trim();
+      const ageVal = document.getElementById("age").value.trim();
+      const emailVal = document.getElementById("temail").value.trim();
+      const serviceVal = document.getElementById("apptService").value;
+
+      if (!nameVal || !ageVal || !emailVal || !serviceVal) {
+          document.getElementById("apptMsg").innerText = "⚠️ Please fill all fields.";
+          return;
+      }
+
+      // Prepare form data to send to PHP
+      const formData = new FormData();
+      formData.append("user", currentUser.email);
+      formData.append("name", nameVal);
+      formData.append("age", ageVal);
+      formData.append("date", latestBooking.appointmentDate.toISOString().split("T")[0]);
+      formData.append("time", latestBooking.appointmentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+      formData.append("token", latestBooking.tokenId);
+      formData.append("service", serviceVal);
+
+      fetch("book_appointment.php", {
+          method: "POST",
+          body: formData
+      })
+      .then(res => res.text())
+      .then(msg => {
+          document.getElementById("apptMsg").innerText = msg;
+
+          // Trigger confirmation email
+          sendEmailConfirmation(emailVal, nameVal, serviceVal, latestBooking);
+
+          // Clear form
+          document.getElementById("name").value = "";
+          document.getElementById("age").value = "";
+          document.getElementById("temail").value = "";
+          document.getElementById("apptDate").value = "";
+          document.getElementById("apptService").selectedIndex = 0;
+
+          latestBooking = null;
+
+          // Hide availability sections
+          document.querySelectorAll('.availability').forEach(sec => sec.style.display = 'none');
+      })
+      .catch(err => {
+          console.error("Error booking appointment:", err);
+          document.getElementById("apptMsg").innerText = "❌ Error booking appointment.";
+      });
+  }
+
+
+  // Queries
+  function submitQuery() {
+      if (!currentUser) {
+          document.getElementById("queryMsg").innerText = "⚠️ Please login first.";
+          return;
+      }
+
+      const text = document.getElementById("queryText").value.trim();
+      if (!text) {
+          document.getElementById("queryMsg").innerText = "⚠️ GIVE A NOTE ABOUT OUR SERVICES.";
+          return;
+      }
+
+      // Prepare data to send to PHP
+      const formData = new FormData();
+      formData.append("user", currentUser.email);
+      formData.append("text", text);
+
+      fetch("submit_query.php", {
+          method: "POST",
+          body: formData
+      })
+      .then(res => res.text())
+      .then(msg => {
+          document.getElementById("queryMsg").innerText = msg;
+          document.getElementById("queryText").value = "";
+      })
+      .catch(err => {
+          console.error("Error submitting query:", err);
+          document.getElementById("queryMsg").innerText = "❌ Error submitting query.";
+      });
+  }
+
+
+  function showAvailability() {
+  // Hide all sections first
+  document.querySelectorAll('.availability').forEach(sec => sec.style.display = 'none');
+  
+      // Show selected service availability
+      const selected = document.getElementById("apptService").value;
+      if (selected) {
+        document.getElementById(selected).style.display = "block";
+      }
+    }
+
+    //Print Document
+    function printDoctorAppointments() {
+    const content = document.getElementById("doctorAppointmentsContent").innerHTML;
+    const newWin = window.open("", "_blank");
+    newWin.document.write(`<html><head><title>Appointments</title></head><body>${content}</body></html>`);
+    newWin.document.close();
+     newWin.print();
+  }    
+  
+  function printAdminDashboard() {
+  const content = document.getElementById("admin").innerHTML;
+  const newWin = window.open("", "_blank");
+  newWin.document.write(`
+    <html>
+      <head>
+        <title>Admin Dashboard</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 2rem; }
+          table { width: 100%; border-collapse: collapse; }
+          th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+          th { background: #d1fae5; }
+          img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+        </style>
+      </head>
+      <body>
+        <h2>Admin Dashboard</h2>
+        ${content}
+      </body>
+    </html>
+  `);
+  newWin.document.close();
+  newWin.print();
+}
+
+    // ✅ Hide availability after selecting a date
+    document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("apptDate").addEventListener("change", function() {
+      document.querySelectorAll('.availability').forEach(sec => sec.style.display = 'none');
+    });
+  });
+  
+  document.getElementById("avatarImg").addEventListener("click", () => {
+      if (confirm("Are you sure you want to logout?")) {
+        currentUser = null;
+
+        // Hide avatar
+        document.getElementById("userAvatar").style.display = "none";
+
+        // Hide admin dashboard
+        const adminPage = document.getElementById("admin");
+        if (adminPage) adminPage.style.display = "none";
+
+        // Clear admin tables
+        const userTable = document.getElementById("adminUsers");
+        const apptTable = document.getElementById("adminAppointments");
+        if (userTable) userTable.innerHTML = "";
+        if (apptTable) apptTable.innerHTML = "";
+
+        // Hide all special buttons
+        document.getElementById("dashboardBtn").style.display = "none";
+        document.getElementById("adminAppointmentsBtn").style.display = "none";
+        document.getElementById("myAppointmentsBtn").style.display = "none";
+
+        // Hide doctor appointments section
+        const doctorPage = document.getElementById("doctorAppointmentsTab");
+        if (doctorPage) doctorPage.style.display = "none";
+
+        // Redirect to home
+        showPage("home");
+      }
+  });
+
+  // --- Social links setup (edit IDs here) ---
+  const SOCIAL = {
+    instagram: "dhanushker",   // handle without @
+    facebook: "",              // fill with your page or profile handle
+    youtube: ""                // fill with your handle (with or without @)
+  };
+
+  function setSocialLinks() {
+    const ig = document.getElementById('igLink');
+    if (SOCIAL.instagram) {
+      ig.href = `https://instagram.com/${SOCIAL.instagram}`;
+      ig.querySelector('span').textContent = `@${SOCIAL.instagram}`;
+    } else {
+      ig.removeAttribute('href');
+    }
+
+    const fb = document.getElementById('fbLink');
+    if (SOCIAL.facebook) {
+      fb.href = `https://facebook.com/${SOCIAL.facebook}`;
+      fb.querySelector('span').textContent = SOCIAL.facebook;
+    } else {
+      fb.removeAttribute('href');
+    }
+
+    const yt = document.getElementById('ytLink');
+    if (SOCIAL.youtube) {
+      const isHandle = SOCIAL.youtube.startsWith('@');
+      yt.href = isHandle ? `https://youtube.com/${SOCIAL.youtube}` : `https://youtube.com/@${SOCIAL.youtube}`;
+      yt.querySelector('span').textContent = isHandle ? SOCIAL.youtube : `@${SOCIAL.youtube}`;
+    } else {
+      yt.removeAttribute('href');
+    }
+  }
+
+  setSocialLinks();
+</script>
+</body>
+</html>
+
+
+
+
